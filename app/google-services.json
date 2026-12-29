@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "1034743973968",
+    "project_id": "cyberguard-7273b",
+    "storage_bucket": "cyberguard-7273b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1034743973968:android:296bcc4a81cb6cd5146955",
+        "android_client_info": {
+          "package_name": "com.example.cyberguard_security"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1034743973968-sdet54n81etl04kq9doktbpsrl9qnmlr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqsTsOfTT0PNcFn0rE_7Fbbv4AUPO8Ycg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1034743973968-sdet54n81etl04kq9doktbpsrl9qnmlr.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1034743973968:android:ed0890a1f9cde646146955",
+        "android_client_info": {
+          "package_name": "com.example.sample"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1034743973968-sdet54n81etl04kq9doktbpsrl9qnmlr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqsTsOfTT0PNcFn0rE_7Fbbv4AUPO8Ycg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1034743973968-sdet54n81etl04kq9doktbpsrl9qnmlr.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
