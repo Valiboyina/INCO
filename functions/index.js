@@ -4,6 +4,7 @@ const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 const { defineSecret } = require("firebase-functions/params");
 const { HttpsError, onCall } = require("firebase-functions/v2/https");
+const { assessLinkRisk } = require("./linkRisk");
 
 initializeApp();
 
@@ -15,6 +16,26 @@ const smtpPassword = defineSecret("SMTP_PASSWORD");
 const smtpFrom = defineSecret("SMTP_FROM");
 const cooldownMs = 24 * 60 * 60 * 1000;
 const pendingTimeoutMs = 5 * 60 * 1000;
+
+exports.checkLinkRisk = onCall(
+  {
+    region: "us-central1",
+    timeoutSeconds: 10,
+    maxInstances: 5,
+  },
+  async (request) => {
+    if (!request.auth) {
+      throw new HttpsError("unauthenticated", "Sign in before running the evaluation.");
+    }
+
+    const url = typeof request.data?.url === "string" ? request.data.url : "";
+    if (!url.trim() || url.length > 2048) {
+      throw new HttpsError("invalid-argument", "Provide a URL up to 2048 characters.");
+    }
+
+    return assessLinkRisk(url);
+  }
+);
 
 exports.sendTrustedLocationAlert = onCall(
   {

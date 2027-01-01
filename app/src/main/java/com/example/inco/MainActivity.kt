@@ -187,6 +187,7 @@ private fun AppNavigation(navController: NavHostController) {
             composable("dashboard") { DashboardScreen(navController) }
             composable("tools") { SecurityToolsScreen(navController) }
             composable("activity") { ActivityScreen(onBack = { navController.popBackStack() }) }
+            composable("evaluation") { LinkEvaluationScreen(onBack = { navController.popBackStack() }) }
             composable("qr") { QrScannerScreen(onBack = { navController.popBackStack() }) }
             composable("link") { LinkScannerScreen(onBack = { navController.popBackStack() }) }
             composable("password") { PasswordBreachScreen(onBack = { navController.popBackStack() }) }
@@ -398,6 +399,15 @@ private fun SecurityToolsScreen(navController: NavHostController) {
                 navController.navigate(feature.route)
             }
             Spacer(Modifier.height(12.dp))
+        }
+        OutlinedButton(
+            onClick = { navController.navigate("evaluation") },
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, Color(0xFF2C4A70)),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF79BFFF)),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Run 2-tier evaluation")
         }
     }
 }

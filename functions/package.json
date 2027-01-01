@@ -2,11 +2,12 @@
   "name": "inco-cloud-functions",
   "private": true,
   "engines": {
-    "node": "20"
+    "node": "22"
   },
   "main": "index.js",
   "scripts": {
-    "check": "node --check index.js"
+    "check": "node --check index.js && node --check linkRisk.js",
+    "test": "node --test"
   },
   "dependencies": {
     "firebase-admin": "^13.0.0",

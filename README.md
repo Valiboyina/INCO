@@ -28,10 +28,31 @@ checking password exposure, and managing location protection.
 - Android SDK configured for this project
 - A configured Firebase project and `google-services.json`
 
-## Build
+## Build and test
 
 On Windows, from the project root:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat app:testDebugUnitTest app:assembleDebug
+```
+
+Check and test the Cloud Functions code:
+
+```powershell
+npm.cmd --prefix .\functions install
+npm.cmd --prefix .\functions run check
+npm.cmd --prefix .\functions test
+```
+
+## Two-tier evaluation
+
+The evaluation compares the on-device URL-risk heuristic with the Firebase
+callable function `checkLinkRisk`. Deploy the function, sign in to INCO, then
+open **Security > Run 2-tier evaluation**. Cloud Functions deployment and
+Firebase project setup details are in [functions/README.md](functions/README.md).
+
+The starter URL labels are designed to check consistency with the app's
+heuristic rules; they are not independently verified threat-intelligence
+ground truth. Do not present their match percentage as real-world detection
+accuracy.
 

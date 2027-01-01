@@ -65,6 +65,15 @@ private data class QrScanResult(
     val hideRawValue: Boolean
 )
 
+internal data class LinkRiskAssessment(
+    val suspicious: Boolean,
+    val domain: String?,
+    val reasons: List<String>
+) {
+    val verdict: String
+        get() = if (suspicious) "suspicious" else "not suspicious"
+}
+
 @Composable
 fun FeatureHeader(title: String, onBack: () -> Unit) {
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -129,6 +138,18 @@ fun LinkScannerScreen(onBack: () -> Unit) {
 }
 
 private fun linkSafetyResult(raw: String): String {
+    val assessment = assessLinkRisk(raw)
+    if (assessment.domain == null) {
+        return "Unsafe or invalid link\n\n${assessment.reasons.joinToString("\n")}"
+    }
+    return if (assessment.suspicious) {
+        "Review with caution\n\nDomain: ${assessment.domain}\n\n${assessment.reasons.joinToString("\n")}"
+    } else {
+        "Likely safe to open\n\nDomain: ${assessment.domain}\n\nAlways verify the destination before entering credentials."
+    }
+}
+
+internal fun assessLinkRisk(raw: String): LinkRiskAssessment {
     val trimmed = raw.trim()
     val lower = trimmed.lowercase()
     val risk = mutableListOf<String>()
@@ -140,11 +161,17 @@ private fun linkSafetyResult(raw: String): String {
 
     return try {
         val host = URL(trimmed).host
-        if (host.isBlank()) "Unsafe: no domain was found."
-        else if (risk.isEmpty()) "Likely safe to open\n\nDomain: $host\n\nAlways verify the destination before entering credentials."
-        else "Review with caution\n\nDomain: $host\n\n${risk.joinToString("\n")}"
+        if (host.isBlank()) {
+            LinkRiskAssessment(true, null, risk + "The link does not contain a valid domain.")
+        } else {
+            LinkRiskAssessment(risk.isNotEmpty(), host, risk)
+        }
     } catch (_: Exception) {
-        "Unsafe or invalid link\n\nEnter a complete URL such as https://example.com"
+        LinkRiskAssessment(
+            true,
+            null,
+            risk + "Enter a complete URL such as https://example.com."
+        )
     }
 }
 

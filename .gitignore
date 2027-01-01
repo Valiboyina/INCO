@@ -1,5 +1,7 @@
 *.iml
+.idea/
 .gradle
+.kotlin/
 /local.properties
 /.idea/caches
 /.idea/libraries
@@ -13,6 +15,11 @@
 /functions/node_modules/
 /functions/.runtimeconfig.json
 /functions/firebase-debug.log
+**/build/
+**/node_modules/
+**/local.properties
+**/firebase-debug.log
+~$*.docx
 .externalNativeBuild
 .cxx
 local.properties
